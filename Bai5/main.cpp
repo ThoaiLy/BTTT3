@@ -7,9 +7,9 @@ using namespace std;
 /*Đầu vào: Thông báo yêu cầu người dùng nhập, bool duong để đánh dấu có bắt buộc nhập số dương hay không
 Đầu ra: Số nguyên đã nhập
 Chức năng: Nhập và kiểm tra dữ liệu*/
-int Nhap(string thongBao, bool duong = false)
+double Nhap(string thongBao, bool duong = false)
 {
-    int num;
+    double num;
     while(true)
     {
         cout << thongBao;
@@ -42,7 +42,7 @@ int main()
     cout << "B(x) = "; B.Xuat();
 
     //Tính giá trị của đa thức tại x
-    int x = Nhap("\nNhập giá trị x: ");
+    double x = Nhap("\nNhập giá trị x: ");
     cout << "Giá trị của đa thức A với x = " << x << " là: " << A.TinhGiaTri(x) << '\n';
     cout << "Giá trị của đa thức B với x = " << x << " là: " << B.TinhGiaTri(x) << '\n';
 

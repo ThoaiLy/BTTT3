@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cmath>
 #include "cTamGiac.h"
+#define EPS 1e-4
 
 using namespace std;
 
@@ -84,14 +85,12 @@ int cTamGiac::LoaiTamGiac() const
     double AC = DoDai(A, C);
     double BC = DoDai(B, C);
 
-    if(AB == 0 || AC == 0 || BC == 0 || !(AB + AC > BC && AB + BC > AC && AC + BC > AB))
+    if(AB < EPS || AC < EPS || BC < EPS || AB + AC < BC + EPS || AB + BC < AC + EPS || AC + BC < AB + EPS)
         return -1; // Không là tam giác
 
-    bool deu = (AB == BC && AC == BC);
-    bool vuong = (AB * AB + AC * AC == BC * BC) ||
-                 (AB * AB + BC * BC == AC * AC) ||
-                 (AC * AC + BC * BC == AB * AB);
-    bool can = (AB == AC || AB == BC || BC == AC);
+    bool deu = (fabs(AB - BC) < EPS && fabs(AC - BC) < EPS);
+    bool vuong = fabs(AB*AB + AC*AC - BC*BC) < EPS || fabs(AB*AB + BC*BC - AC*AC) < EPS || fabs(AC*AC + BC*BC - AB*AB) < EPS;
+    bool can = fabs(AB - AC) < EPS || fabs(AB - BC) < EPS || fabs(AC - BC) < EPS;
 
     if(deu)
         return 4; //Đều
@@ -126,7 +125,11 @@ double cTamGiac::DienTich() const
     double BC = DoDai(B, C);
 
     double p = (AB + AC + BC) / 2; //Tính nửa chu vi
-    return sqrt(p * (p - AB) * (p - AC) * (p - BC)); //Công thức Heron để tính diện tích
+    double S = p * (p - AB) * (p - AC) * (p - BC); //Công thức Heron để tính diện tích
+
+    if(S < 0 && fabs(S) < EPS) S = 0; // fix sai số
+
+    return sqrt(S);
 }
 
 /*Đầu vào: Độ tịnh tiến x, y

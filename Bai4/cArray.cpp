@@ -38,6 +38,7 @@ cArray::cArray(int size)
 Chức năng: Sao chép mảng từ đối tượng other*/
 cArray::cArray(const cArray& other)
 {
+    n = other.n;
     if(n > 0)
     {
         arr = new int[n];

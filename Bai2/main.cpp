@@ -66,17 +66,17 @@ int main()
     a.ThuPhong(k);
     if(k > 1)
     {
-        cout << "Sau khi phóng to là: ";
+        cout << "Sau khi phóng to là:\n";
         a.Xuat();
     }
     else if(k < 1)
     {
-        cout << "Sau khi thu nhỏ là: ";
+        cout << "Sau khi thu nhỏ là:\n";
         a.Xuat();
     }
     else
     {
-        cout << "Không thay đổi hình: ";
+        cout << "Không thay đổi hình:\n";
         a.Xuat();
     }
 

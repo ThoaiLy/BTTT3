@@ -23,7 +23,7 @@ cNhanVienSX::cNhanVienSX()
 Đầu ra: Không có
 Chức năng: Khởi tạo nhân viên sản xuất với các giá trị đã cho
 */
-cNhanVienSX::cNhanVienSX(int ma, std::string ten, int ngay, int thang, int nam, int sl, int gia)
+cNhanVienSX::cNhanVienSX(std::string ma, std::string ten, int ngay, int thang, int nam, int sl, int gia)
 {
     MaNV = ma;
     HoTen = ten;

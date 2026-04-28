@@ -2,6 +2,7 @@
 #include <cmath>
 #include "cDiem.h"
 #define Pi 3.141592653589793
+#define EPS 1e-4
 
 using namespace std;
 
@@ -40,7 +41,7 @@ void cDiem::Nhap()
     while(true)
     {
         cin >> dx >> dy;
-        if(cin.fail() || cin.peek() != '\n')
+        if(cin.fail() || cin.peek() != '\n') //Kiểm tra dữ liệu nhâp vào có hợp lệ không
         {
             cout << "Dữ liệu nhập sai. Vui lòng nhập lại: ";
             cin.clear();
@@ -56,7 +57,7 @@ void cDiem::Nhap()
 Chức năng: Xuất tọa độ*/
 void cDiem::Xuat() const
 {
-    cout << "(" << dx << ", " << dy << ")\n";
+    cout << "(" << (fabs(dx) < EPS ? 0 : dx) << ", " << (fabs(dy) < EPS ? 0 : dy) << ")\n"; // Chuẩn hóa lại số
 }
 
 /*Đầu vào: Không có
@@ -106,10 +107,13 @@ void cDiem::Quay(double goc)
 {
     double x = dx, y = dy;
     
-    double rad = goc * Pi / 180.0; // đổi sang radian
+    double rad = goc * Pi / 180.0; //Đổi sang radian
 
     dx = x * cos(rad) - y * sin(rad);
     dy = x * sin(rad) + y * cos(rad);
+
+    dx = (fabs(dx) < EPS) ? 0 : dx; // Chuẩn hóa lại số
+    dy = (fabs(dy) < EPS) ? 0 : dy; // Chuẩn hóa lại số
 }
 
 /*Đầu vào: Hệ số thu phóng
@@ -119,4 +123,6 @@ void cDiem::ThuPhong(double k)
 {
     dx *= k;
     dy *= k;
+    dx = (fabs(dx) < EPS) ? 0 : dx; // Chuẩn hóa lại số
+    dy = (fabs(dy) < EPS) ? 0 : dy; // Chuẩn hóa lại số
 }

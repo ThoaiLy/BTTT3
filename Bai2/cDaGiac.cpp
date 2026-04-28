@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cmath>
 #include "cDaGiac.h"
+#define EPS 1e-4
 
 using namespace std;
 
@@ -108,9 +109,10 @@ Chức năng: Tính cosin 2 vector*/
 double cDaGiac::CosGoc(const cDiem &a, const cDiem &b, const cDiem &c) const
 {
     double tichVoHuong = TichVoHuong(a, b, c);
-
     double BA = DoDai(b, a);
     double BC = DoDai(b, c);
+
+    if(BA * BC < EPS) return 1; // tránh chia 0
 
     return tichVoHuong / (BA * BC);
 }
@@ -137,14 +139,17 @@ bool cDaGiac::LaDaGiacLoi() const
 
         double tich = TichCoHuong(ds[i], ds[j], ds[k]);
 
-        if(tich > 0)
+        if(tich > EPS)
             pos = true;
-        else if(tich < 0)
+        else if(tich < -EPS)
             neg = true;
     }
+
+    if(!pos && !neg)
+        return false; //Thẳng hàng
     if(pos && neg)
-        return false; // lõm
-    return true; // lồi
+        return false;   //Lõm
+    return true; //Lồi
 }
 
 /*Đầu vào: Không có
@@ -160,7 +165,8 @@ bool cDaGiac::LaDaGiacDeu() const
     {
         int j = (i + 1) % n;
         double d  = DoDai(ds[i], ds[j]);
-        if(d != d0)
+
+        if(fabs(d - d0) > EPS)
             return false;
     }
 
@@ -171,7 +177,7 @@ bool cDaGiac::LaDaGiacDeu() const
         int j = (i - 1 + n) % n; //Trước
         int k = (i + 1) % n; //Sau
         double cos = CosGoc(ds[j], ds[i], ds[k]);
-        if(cos != cos0)
+        if(fabs(cos - cos0) > EPS)
             return false;
     }
     return true;
@@ -182,7 +188,7 @@ bool cDaGiac::LaDaGiacDeu() const
 Chức năng: Phân loại đa giác*/
 int cDaGiac::LoaiDaGiac() const
 {
-    if(DienTich() == 0)
+    if(fabs(DienTich()) < EPS)
         return 0; //Không phải đa giác (Thẳng hàng)
     if (!LaDaGiacLoi())
         return 2; //Lõm
@@ -196,6 +202,8 @@ int cDaGiac::LoaiDaGiac() const
 Chức năng: Tính chu vi của đa giác*/
 double cDaGiac::ChuVi() const
 {
+    if(LoaiDaGiac() == 0)
+        return 0;
     double cv = 0;
     for(int i = 0; i < n; i++)
     {

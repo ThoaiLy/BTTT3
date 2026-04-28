@@ -62,7 +62,7 @@ int main()
     cout << "Diện tích: " << tg.DienTich() << endl;
 
     //Tịnh tiến
-    double dx = NhapGT("Nhập x để tịnh tiến: ");
+    double dx = NhapGT("\nNhập x để tịnh tiến: ");
     double dy = NhapGT("Nhập y để tịnh tiến: ");
     tg.TinhTien(dx, dy);
 
@@ -77,21 +77,21 @@ int main()
     tg.Xuat();
 
     //Thu phóng
-    double k = NhapGT("Nhập k để thu phóng(k > 1: Phóng to; 0 < k < 1: Thu nhỏ): ", true);
+    double k = NhapGT("\nNhập k để thu phóng(k > 1: Phóng to; 0 < k < 1: Thu nhỏ): ", true);
     tg.ThuPhong(k);
     if(k > 1)
     {
-        cout << "Sau khi phóng to là: ";
+        cout << "Sau khi phóng to là:\n";
         tg.Xuat();
     }
     else if(k < 1)
     {
-        cout << "Sau khi thu nhỏ là: ";
+        cout << "Sau khi thu nhỏ là:\n";
         tg.Xuat();
     }
     else
     {
-        cout << "Không thay đổi hình: ";
+        cout << "Không thay đổi hình\n";
         tg.Xuat();
     }
 

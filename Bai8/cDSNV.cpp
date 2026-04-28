@@ -69,7 +69,6 @@ void cDSNV::Nhap()
     cin.ignore();
     if (n == 0)
     {
-        cout << "DANH SÁCH RỖNG!";
         return;
     }
     delete[] NhanVien;
@@ -90,7 +89,7 @@ void cDSNV::Xuat() const
 {
     if(n == 0)
     {
-        cout << "DANH SÁCH RỖNG!";
+        cout << "DANH SÁCH RỖNG!\n";
         return;
     }
 

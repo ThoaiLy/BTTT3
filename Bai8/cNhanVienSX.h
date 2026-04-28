@@ -17,7 +17,7 @@ class cNhanVienSX{
         int NhapGT(std::string thongBao, bool duong = false);
     public:
         cNhanVienSX();
-        cNhanVienSX(int ma, std::string ten, int ngay, int thang, int nam, int sl, int gia);
+        cNhanVienSX(std::string ma, std::string ten, int ngay, int thang, int nam, int sl, int gia);
         cNhanVienSX(const cNhanVienSX &other);
         void Nhap();
         void Xuat() const;
